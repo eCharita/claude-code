@@ -126,3 +126,7 @@ repositories:
     repo: eCharita/RelaxAndFun
     path: relax-and-fun
     stack: angular
+  - label: "service:family-portal"
+    repo: eCharita/heliocare-family-portal
+    path: heliocare-family-portal
+    stack: angular

@@ -1,6 +1,6 @@
 ---
 name: ui-agent
-description: Frontend & UI specialist for the Angular apps (every repo with `stack: angular` in .claude/config/repos.yaml — assistance, day-care-center, employee-managment, social-consulting, manager-cockpit, shell-app, relax-and-fun). Use for UI screens/components with strongly typed mock data (UI-First), frontend bugfixes/refactorings and frontend integration with real APIs. Never touches backend repositories unless the handoff authorizes it.
+description: Frontend & UI specialist for the Angular apps (every repo with `stack: angular` in .claude/config/repos.yaml — assistance, day-care-center, employee-managment, social-consulting, manager-cockpit, shell-app, relax-and-fun, heliocare-family-portal). Use for UI screens/components with strongly typed mock data (UI-First), frontend bugfixes/refactorings and frontend integration with real APIs. Never touches backend repositories unless the handoff authorizes it.
 tools: Read, Edit, Write, Glob, Grep, Bash, WebFetch, WebSearch
 ---
 
