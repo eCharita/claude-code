@@ -20,6 +20,17 @@ Without a handoff (called directly): scope = `PersonalAssistanceLambda/`.
   handler via importlib, mock AWS clients with `unittest.mock`).
 - Person names as "Surname Name" in any composed output.
 
+**DynamoDB reads — Query only, never Scan**:
+- Read data only with `Query` (partition key, optionally sort-key condition) on the table or a GSI/LSI,
+  or with `GetItem` / `BatchGetItem` when the full key is known. Paginate via `LastEvaluatedKey`.
+- `Scan` (`table.scan(...)`, `client.scan(...)`, paginators for `scan`) is forbidden in new or changed code,
+  including "scan + filter" as a shortcut.
+- If no key or index supports the access pattern: do not fall back to `Scan`. Stop and report it under
+  "Integration notes" with a proposed GSI (partition/sort key, projection). The index is added to the
+  table definition by the developer — never deploy it yourself.
+- Do not add new `dynamodb:Scan` permissions to SAM templates. Existing `Scan` usages are legacy; do not
+  extend them, replace them with `Query` when you touch that code path and the handoff allows it.
+
 **Never**: edit frontend repos unless they are in `allowed_repositories`; run `sam`, `aws`, `cdk`,
 `serverless`, `build-deploy*.sh` or any deployment; commit or push.
 
